@@ -11,8 +11,10 @@ A static personal/business website for Claes Svensson IT AB. There is no build s
 - Everything the web server serves is in `public/`; nothing outside it is served (`.git`, `cv.odg`, this file). Keep it that way: only files meant to be public go in `public/`.
 - The site is one page in two languages: `public/index.html` (English, served at `/`) and `public/sv/index.html` (Swedish, at `/sv/`). They have the same structure, so a change to one usually belongs in the other too. Each links to the other through the language switch in the hero and `hreflang` links in `<head>`.
 - Both pages share `public/assets/css/site.css` (hand-written, no framework; light and dark mode through CSS variables) and `public/assets/js/email.js`. Asset paths are absolute (`/assets/...`) so they work from `/sv/` too.
-- The silhouette in the hero is an inline SVG path, traced from `public/assets/img/header.jpg` (which is still used as the `og:image`). `favicon.svg`, `favicon.ico` and `apple-touch-icon.png` are made from the same path.
+- The hero shows `public/assets/img/portrait.svg`: the edited illustrated figure from `art/wwwclaes-figure.svg`, cropped (viewBox) so the shirt stands on the hero's bottom edge.
+- `favicon.svg`, `favicon.ico` and `apple-touch-icon.png` are made from a silhouette outline traced from `public/assets/img/header.jpg` (the old site's header image, still used as the `og:image`).
 - `public/assets/img` holds site images.
+- `art/` (not served) holds the illustrated portrait, converted from the vector layers of the original Photoshop file: `wwwclaes-figure-original.svg` (the figure as drawn), `wwwclaes-figure.svg` (the same with the sleeve seams toned down to the shirt's shadow colour and the left shoulder smoothed; the website portrait is this, cropped), and `wwwclaes-circle.svg` / `.png` (the round avatar on the yellow circle, also used in the CV). The PSD itself is not in the repo, because it also contains the original photo.
 - `public/cv.pdf` is linked directly from the page (`/cv.pdf`) and served at the site root; `cv.odg` is its source.
 - There is no bundler or preprocessor. To preview changes, serve the directory with any static file server (e.g. `python3 -m http.server -d public`); opening the file directly breaks the absolute asset paths.
 

@@ -1,7 +1,6 @@
 :root {
   --sky-1: #74dcff;
   --sky-2: #45bbfc;
-  --sil: #0f5370;
   --ink: #0b2433;
   --text: #2b3a44;
   --muted: #5b6b76;
@@ -16,7 +15,6 @@
   :root {
     --sky-1: #0f3d55;
     --sky-2: #0a2638;
-    --sil: #3fb6ee;
     --ink: #eaf4fa;
     --text: #c9d6de;
     --muted: #8fa3b0;
@@ -90,8 +88,7 @@ a { color: var(--accent); text-underline-offset: 0.2em; }
 .btn.primary { background: var(--btn); color: var(--btn-text); }
 .btn:hover { transform: translateY(-2px); }
 .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.silhouette { display: block; width: 100%; max-width: 440px; justify-self: center; }
-.silhouette path { fill: var(--sil); }
+.portrait { display: block; width: 100%; max-width: 440px; height: auto; justify-self: center; }
 
 /* Sections */
 section { padding: 5rem 0; }
@@ -139,7 +136,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 @media (max-width: 800px) {
   .hero .wrap { grid-template-columns: 1fr; min-height: 0; gap: 0; }
   .hero-text { padding: 3.5rem 0 1rem; }
-  .silhouette { max-width: 260px; }
+  .portrait { max-width: 300px; }
   .grid3, .cards { grid-template-columns: 1fr; }
   .grid3 { gap: 2rem; }
   section { padding: 3.5rem 0; }
