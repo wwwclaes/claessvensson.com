@@ -10,7 +10,7 @@ A static personal/business website for Claes Svensson IT AB. There is no build s
 
 - Everything the web server serves is in `public/`; nothing outside it is served (`.git`, `cv.odg`, this file). Keep it that way: only files meant to be public go in `public/`.
 - The site is one page in two languages: `public/index.html` (English, served at `/`) and `public/sv/index.html` (Swedish, at `/sv/`). They have the same structure, so a change to one usually belongs in the other too. Each links to the other through the language switch in the hero and `hreflang` links in `<head>`.
-- Both pages share `public/assets/css/site.css` (hand-written, no framework; light and dark mode through CSS variables) and `public/assets/js/email.js`. Asset paths are absolute (`/assets/...`) so they work from `/sv/` too.
+- Both pages share `public/assets/css/site.css` (hand-written, no framework; light and dark mode through CSS variables) and `public/assets/js/email.js`. Asset paths are absolute (`/assets/...`) so they work from `/sv/` too. Both pages link them with a version tag (`site.css?v=2026-12-05`): the server sends no `Cache-Control`, so browsers may keep an old copy, and after changing either file, set the tag in both pages to the current date so no browser mixes a stale file with a new page.
 - The hero shows `public/assets/img/portrait.svg`: the edited illustrated figure from `art/wwwclaes-figure.svg`, cropped (viewBox) so the shirt stands on the hero's bottom edge.
 - `favicon.svg`, `favicon.ico` and `apple-touch-icon.png` are made from a silhouette outline traced from `public/assets/img/header.jpg` (the old site's header image, still used as the `og:image`).
 - `public/assets/img` holds site images.
