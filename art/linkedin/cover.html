@@ -1,0 +1,71 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1584px;height:396px;overflow:hidden}
+body{background:linear-gradient(110deg,#74dcff,#45bbfc)}
+canvas{display:block}
+</style></head><body><canvas id="c"></canvas><script>
+// LinkedIn cover, 1584x396: a neural-network motif on the website's hero gradient.
+// Deterministic (seeded), so re-rendering gives the same picture.
+const W = 1584, H = 396, S = window.devicePixelRatio || 1;
+const c = document.getElementById('c');
+c.width = W * S; c.height = H * S; c.style.width = W + 'px'; c.style.height = H + 'px';
+const g = c.getContext('2d'); g.scale(S, S);
+
+let seed = 20261205;
+const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+
+// How strongly to draw at (x, y): fade out where LinkedIn puts the profile
+// photo (lower left) and soften towards the left edge.
+function weight(x, y) {
+  const dx = (x - 230) / 260, dy = (y - 400) / 220;
+  const photo = 0.3 + 0.7 * Math.min(1, Math.max(0, Math.hypot(dx, dy) - 0.5) / 0.7);
+  const left = Math.min(1, 0.6 + x / 1000);
+  return photo * left;
+}
+
+// Points: jittered grid, so the spread is even but not regular.
+const pts = [];
+const step = 46;
+for (let y = -step; y < H + step; y += step * 0.86)
+  for (let x = -step; x < W + step; x += step) {
+    const px = x + (rnd() - 0.5) * step * 0.95 + ((Math.round(y / step) % 2) * step) / 2;
+    const py = y + (rnd() - 0.5) * step * 0.8;
+    const w = weight(px, py);
+    if (rnd() < 0.25 + 0.75 * w) pts.push({ x: px, y: py, w, r: 1.2 + rnd() * 2.2, hot: rnd() < 0.07 });
+  }
+
+// Links between near neighbours.
+const maxD = step * 1.55;
+g.lineCap = 'round';
+for (let i = 0; i < pts.length; i++)
+  for (let j = i + 1; j < pts.length; j++) {
+    const a = pts[i], b = pts[j];
+    const d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (d > maxD) continue;
+    const w = Math.min(a.w, b.w) * (1 - d / maxD);
+    if (w < 0.03) continue;
+    const hot = a.hot || b.hot;
+    g.strokeStyle = `rgba(255,255,255,${(hot ? 0.55 : 0.32) * w})`;
+    g.lineWidth = hot ? 1.3 : 0.9;
+    g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+  }
+
+// Nodes, with a soft glow on the active ones.
+for (const p of pts) {
+  if (p.w < 0.03) continue;
+  if (p.hot) {
+    const r = 26 + p.r * 4;
+    const glow = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+    glow.addColorStop(0, `rgba(255,255,255,${0.55 * p.w})`);
+    glow.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = glow; g.beginPath(); g.arc(p.x, p.y, r, 0, 7); g.fill();
+  }
+  g.fillStyle = `rgba(255,255,255,${(p.hot ? 0.95 : 0.6) * p.w})`;
+  g.beginPath(); g.arc(p.x, p.y, p.hot ? p.r + 1.4 : p.r, 0, 7); g.fill();
+}
+
+// A faint deeper-blue wash at the bottom, for depth.
+const wash = g.createLinearGradient(0, 0, 0, H);
+wash.addColorStop(0.55, 'rgba(11,36,51,0)');
+wash.addColorStop(1, 'rgba(11,36,51,0.10)');
+g.fillStyle = wash; g.fillRect(0, 0, W, H);
+</script></body></html>
